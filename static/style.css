@@ -1,0 +1,69 @@
+/* static/style.css */
+
+body{
+    margin:0;
+    background:#0f172a;
+    font-family:Arial;
+    color:white;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    margin-top:50px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    flex:1;
+    border-radius:10px;
+    text-align:center;
+}
+
+.menu-box,
+.feedback-box{
+    background:#1e293b;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.navbar{
+    background:#1e293b;
+    display:flex;
+    justify-content:space-between;
+    padding:20px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+}

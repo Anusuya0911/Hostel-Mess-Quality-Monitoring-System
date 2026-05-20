@@ -1,0 +1,84 @@
+<!-- templates/dashboard.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <h2>Hostel Mess Dashboard</h2>
+
+    <a href="/logout">Logout</a>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Average Rating</h3>
+        <p>{{ average }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Complaints</h3>
+        <p>{{ complaints }}</p>
+    </div>
+
+</div>
+
+<div class="menu-box">
+
+    <h2>Today's Menu</h2>
+
+    {% if menu %}
+
+    <p><strong>Breakfast:</strong> {{ menu[1] }}</p>
+
+    <p><strong>Lunch:</strong> {{ menu[2] }}</p>
+
+    <p><strong>Dinner:</strong> {{ menu[3] }}</p>
+
+    {% else %}
+
+    <p>No menu available</p>
+
+    {% endif %}
+
+</div>
+
+<div class="feedback-box">
+
+    <h2>Food Feedback</h2>
+
+    <form action="/feedback" method="POST">
+
+        <input type="number" name="rating" min="1" max="5" placeholder="Rating (1-5)" required>
+
+        <textarea name="comment" placeholder="Enter feedback"></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</div>
+
+<div class="feedback-box">
+
+    <h2>Raise Complaint</h2>
+
+    <form action="/complaint" method="POST">
+
+        <textarea name="complaint" placeholder="Enter complaint"></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
